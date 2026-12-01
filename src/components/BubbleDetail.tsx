@@ -63,13 +63,15 @@
 
 
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, ExternalLink } from "lucide-react";
 import "../styles/bubbles.css";
 
 interface BubbleDetailProps {
   title: string;
   subtitle?: string;
   description?: string;
+  size?: "default" | "compact";
+  liveUrl?: string;
   img?: string | null;
   backLabel?: string;
   onBack?: () => void;
@@ -81,43 +83,27 @@ function BubbleDetail({
   subtitle,
   description,
   img,
+  liveUrl,
+  size = "default",
   flippable = false,
 }: BubbleDetailProps) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <div className="portfolio-bubble-detail">
-     {/* {onBack && (
-  <button
-    className="portfolio-bubble-detail_back-button"
-    onClick={onBack}
-  >
-    <ArrowLeft size={16} />
-    {backLabel}
-  </button>
-)} */}
-
+    <div
+      className={`portfolio-bubble-detail portfolio-bubble-detail--${size}`}
+    >
       <div className="portfolio-bubble-detail_flip-container">
-      <button
-            type="button"
-            disabled={!flippable}
-            className={`portfolio-bubble-detail_flipper ${
-                isFlipped && flippable ? "is-flipped" : ""
-            }`}
-            onClick={() => {
-                if (flippable) {
-                setIsFlipped((prev) => !prev);
-                }
-            }}
-            aria-label={
-                isFlipped
-                ? `Show details for ${title}`
-                : `Show image for ${title}`
-            }
-            aria-pressed={flippable ? isFlipped : undefined}
+        <div
+          className={`portfolio-bubble-detail_flipper ${
+            isFlipped && flippable ? "is-flipped" : ""
+          }`}
         >
-          {/* FRONT: Circular description */}
-          <div className="portfolio-bubble-detail_front">
+          {/* FRONT: Project description */}
+          <div
+            className="portfolio-bubble-detail_front"
+            inert={isFlipped && flippable}
+          >
             <p className="portfolio-bubble-detail_subtitle">
               {subtitle}
             </p>
@@ -128,32 +114,61 @@ function BubbleDetail({
               {description}
             </p>
 
-            {flippable && <span className="portfolio-bubble-detail_flip-hint">
-              <RotateCcw size={14} />
-              Click to see project
-            </span>}
+            <div className="portfolio-bubble-detail_actions">
+              {liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="portfolio-bubble-detail_live-link"
+                >
+                  <ExternalLink size={14} />
+                  View application
+                </a>
+              )}
+
+              {flippable && (
+                <button
+                  type="button"
+                  className="portfolio-bubble-detail_flip-hint"
+                  onClick={() => setIsFlipped(true)}
+                >
+                  <RotateCcw size={14} />
+                  See project image
+                </button>
+              )}
+            </div>
           </div>
 
-          {/* BACK: Square project image */}
-          <div className="portfolio-bubble-detail_back-face">
-            {img ? (
-              <img
-                src={img}
-                alt={`${title} project screenshot`}
-                className="portfolio-bubble-detail_image"
-              />
-            ) : (
-              <div className="portfolio-bubble-detail_no-image">
-                Image coming soon
-              </div>
-            )}
+          {/* BACK: Project image */}
+          {flippable && (
+            <div
+              className="portfolio-bubble-detail_back-face"
+              inert={!isFlipped}
+            >
+              {img ? (
+                <img
+                  src={img}
+                  alt={`${title} project screenshot`}
+                  className="portfolio-bubble-detail_image"
+                />
+              ) : (
+                <div className="portfolio-bubble-detail_no-image">
+                  Image coming soon
+                </div>
+              )}
 
-            <span className="portfolio-bubble-detail_image-hint">
-              <RotateCcw size={14} />
-              Click to return
-            </span>
-          </div>
-        </button>
+              <button
+                type="button"
+                className="portfolio-bubble-detail_image-hint"
+                onClick={() => setIsFlipped(false)}
+              >
+                <RotateCcw size={14} />
+                Click to return
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -17,6 +17,8 @@ interface ProjectItem {
     stack: string;
     description?: string;
     img?: string | null;
+    liveUrl?: string;
+    size?: "default" | "compact";
 }
 
 const projects: ProjectItem[] = [
@@ -26,6 +28,7 @@ const projects: ProjectItem[] = [
         stack: "React Native, NewsAPI",
         description: "Mobile App built with React Native and the NewsAPI updating to the latest headlines in the past 24 hours from various news sources.",
         img: "/images/JTH.png",
+        liveUrl: "",
     },
     {
         id: 2,
@@ -33,6 +36,7 @@ const projects: ProjectItem[] = [
         stack: "Monorepo: React, React Native, Claude API",
         description: "React monorepo utilizing Claude API to allow users to assess the market for their business ideas.",
         img: "/images/entrepreuner.png",
+        liveUrl: "",
     },
     {
         id: 3,
@@ -40,6 +44,7 @@ const projects: ProjectItem[] = [
         stack: "Python, Tavily API, Deepseek API, Next.js, Typescript",
         description: "Interactive United States map, displaying information about candidates running for various offices.",
         img: "/images/congressMap.png",
+        liveUrl: "",
     },
     {
         id: 4,
@@ -47,6 +52,7 @@ const projects: ProjectItem[] = [
         stack: "React, AWS, GPT-3.5",
         description: "Story Genius leverages the RAG (Retrieval-Augmented Generation) method, combining AWS Elasticsearch for knowledge retrieval and GPT-3.5 Turbo for AI-driven user story generation, streamlining the software development process.",
         img: "/images/storyGenius.png",
+        liveUrl: "",
     },
     {
         id: 5,
@@ -54,6 +60,7 @@ const projects: ProjectItem[] = [
         stack: "React Native, Expo, Hugging Face API, NY State Open Data API",
         description: "A React Native app to help users discover nearby farmers markets using location-based data. It features an AI-powered chatbot that generates personalized recipes and shopping lists based on market finds.",
         img: "/images/farmersMarket.jpeg",
+        liveUrl: "",
     },
     {
         id: 5,
@@ -61,6 +68,7 @@ const projects: ProjectItem[] = [
         stack: "Next.js, Typescript, GraphQL",
         description: "Responsive e-commerce product page, featuring dynamic product data, reusable UI components, interactive quantity selection, and automated testing with Vitest and React Testing Library.",
         img: "/images/kraken.png",
+        liveUrl: "https://ecommerce-demo-pied.vercel.app/",
     },
 ];
 
@@ -81,11 +89,13 @@ function Projects({ onBack, onNext}: ProjectsProps) {
                 </button>
 
                 <BubbleDetail
-                title={selectedProject.title}
-                subtitle={selectedProject.stack}
-                description={selectedProject.description}
-                img={selectedProject.img}
-                flippable={true}
+                    title={selectedProject.title}
+                    subtitle={selectedProject.stack}
+                    description={selectedProject.description}
+                    img={selectedProject.img}
+                    flippable={true}
+                    liveUrl={selectedProject.liveUrl}
+                    size="compact"
                 />
             </div>
         ) : (

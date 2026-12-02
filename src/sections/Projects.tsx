@@ -1,4 +1,3 @@
-import { useState } from "react";
 import BubbleDetail from "../components/BubbleDetail";
 import SectionNavigation from "../components/SectionNavigation";
 import "../styles/project.css";
@@ -70,7 +69,7 @@ const projects: ProjectItem[] = [
 ];
 
 function Projects({ onBack, onNext}: ProjectsProps) {
-    const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+    // const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
     return(
     <section className="projects-section">

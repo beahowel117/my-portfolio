@@ -2,8 +2,7 @@ import { ArrowRight } from 'lucide-react';
 
 interface BubbleButtonProps {
     title: string,
-    subtitle?:string;
-    size?: string;
+    subtitle?:string,
     onClick: () => void;
 }
 

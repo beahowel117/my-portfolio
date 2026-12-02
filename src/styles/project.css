@@ -20,8 +20,16 @@
     margin-bottom: 3rem;
   }
   
-  .projects-grid {
+  /* .projects-grid {
     width: min(900px, 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  } */
+  .projects-grid {
+    width: min(1240px, 100%);
     display: flex;
     justify-content: center;
     align-items: center;

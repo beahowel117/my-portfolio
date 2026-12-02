@@ -1,8 +1,6 @@
 import { useState } from "react";
-import BubbleButton from "../components/BubbleButton";
 import BubbleDetail from "../components/BubbleDetail";
 import SectionNavigation from "../components/SectionNavigation";
-import { ArrowLeft } from "lucide-react";
 import "../styles/project.css";
 
 interface ProjectsProps {
@@ -18,7 +16,6 @@ interface ProjectItem {
     description?: string;
     img?: string | null;
     liveUrl?: string;
-    size?: "default" | "compact";
 }
 
 const projects: ProjectItem[] = [
@@ -63,7 +60,7 @@ const projects: ProjectItem[] = [
         liveUrl: "",
     },
     {
-        id: 5,
+        id: 6,
         title: "Clean Energy Shop",
         stack: "Next.js, Typescript, GraphQL",
         description: "Responsive e-commerce product page, featuring dynamic product data, reusable UI components, interactive quantity selection, and automated testing with Vitest and React Testing Library.",
@@ -77,41 +74,23 @@ function Projects({ onBack, onNext}: ProjectsProps) {
 
     return(
     <section className="projects-section">
-        <h2 className="projects-heading">Projects</h2>
-        {selectedProject ? (
-            <div className="project-content">
-                <button
-                    className="project-back"
-                    onClick={() => setSelectedProject(null)}
-                >
-                    <ArrowLeft size={16} />
-                    Back to projects
-                </button>
-
-                <BubbleDetail
-                    title={selectedProject.title}
-                    subtitle={selectedProject.stack}
-                    description={selectedProject.description}
-                    img={selectedProject.img}
-                    flippable={true}
-                    liveUrl={selectedProject.liveUrl}
-                    size="compact"
-                />
-            </div>
-        ) : (
+        <h2 className="projects-heading">Projects</h2>    
         <SectionNavigation onBack={onBack} onNext={onNext}>
             <div className="projects-grid">
                 {projects.map((project) => (
-                    <BubbleButton
-                        key={project.id}
-                        title={project.title}
-                        subtitle={project.stack}
-                        onClick={() => setSelectedProject(project)}
+                    <BubbleDetail
+                    key={project.id}
+                    title={project.title}
+                    subtitle={project.stack}
+                    description={project.description}
+                    img={project.img}
+                    liveUrl={project.liveUrl}
+                    flippable={true}
+                    size="compact"
                     />
                 ))}
-            </div>
+             </div>
         </SectionNavigation>
-        )}         
     </section>
     );
 };

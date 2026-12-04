@@ -32,7 +32,7 @@ const projects: ProjectItem[] = [
         stack: "Monorepo: React, React Native, Claude API",
         description: "React monorepo utilizing Claude API to allow users to assess the market for their business ideas.",
         img: "/images/entrepreuner.png",
-        liveUrl: "",
+        liveUrl: "https://modern-entrepreneur.vercel.app/",
     },
     {
         id: 3,

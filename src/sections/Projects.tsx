@@ -40,7 +40,7 @@ const projects: ProjectItem[] = [
         stack: "Python, Tavily API, Deepseek API, Next.js, Typescript",
         description: "Interactive United States map, displaying information about candidates running for various offices.",
         img: "/images/congressMap.png",
-        liveUrl: "",
+        liveUrl: "https://congressional-map-2026.vercel.app/",
     },
     {
         id: 4,

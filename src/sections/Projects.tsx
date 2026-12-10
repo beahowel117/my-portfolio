@@ -24,7 +24,7 @@ const projects: ProjectItem[] = [
         stack: "React Native, NewsAPI",
         description: "Mobile App built with React Native and the NewsAPI updating to the latest headlines in the past 24 hours from various news sources.",
         img: "/images/JTH.png",
-        liveUrl: "",
+        liveUrl: "https://just-the-headlines.vercel.app",
     },
     {
         id: 2,

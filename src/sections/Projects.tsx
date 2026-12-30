@@ -56,7 +56,7 @@ const projects: ProjectItem[] = [
         stack: "React Native, Expo, Hugging Face API, NY State Open Data API",
         description: "A React Native app to help users discover nearby farmers markets using location-based data. It features an AI-powered chatbot that generates personalized recipes and shopping lists based on market finds.",
         img: "/images/farmersMarket.jpeg",
-        liveUrl: "",
+        liveUrl: "farmers-market-app.vercel.app",
     },
     {
         id: 6,
